@@ -1,0 +1,267 @@
+/* =========================================
+   Basic To-Do List
+   Black & Gold Theme
+   Designed by Parth Khandelwal
+   ========================================= */
+
+:root {
+  --black: #0b0b0d;
+  --black-soft: #141417;
+  --black-card: #17171b;
+  --black-border: #2a2a30;
+  --gold: #d4af37;
+  --gold-light: #f5d97a;
+  --gold-dark: #b8912b;
+  --white: #f8f5e9;
+  --muted: #a8a29e;
+  --danger: #ff6b6b;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.10) 0%, transparent 40%),
+    var(--black);
+  line-height: 1.55;
+}
+
+/* Main card */
+#block {
+  width: 100%;
+  max-width: 500px;
+  padding: 34px 28px;
+  background: linear-gradient(160deg, #1b1b20 0%, #121215 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.55s ease both;
+}
+
+/* Heading */
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.5px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+/* Form */
+form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#task {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 16px;
+  font-size: 1rem;
+  color: var(--white);
+  background: #0e0e11;
+  border: 1px solid var(--black-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#task::placeholder {
+  color: #7a7a7a;
+}
+
+#task:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.16);
+}
+
+button {
+  padding: 15px 26px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #0b0b0d;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.32);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Task list */
+#list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  font-size: 1rem;
+  color: var(--white);
+  background: #101013;
+  border: 1px solid var(--black-border);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+  animation: slideIn 0.28s ease both;
+}
+
+#list li:hover {
+  background: #1d1a12;
+  border-color: rgba(212, 175, 55, 0.55);
+  border-left-color: var(--danger);
+  transform: translateX(5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+#list li::before {
+  content: "•";
+  color: var(--gold);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+#list li:hover::before {
+  color: var(--danger);
+}
+
+/* Empty state */
+.empty-message {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border: 1px dashed rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.04);
+}
+
+/* Footer */
+.footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.footer strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Keyboard focus */
+#task:focus-visible,
+button:focus-visible,
+#list li:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+
+  #block {
+    padding: 26px 18px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
